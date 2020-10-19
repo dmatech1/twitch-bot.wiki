@@ -87,28 +87,28 @@ This message can be used for a variety of events.  Each event has a set of appli
 
 # Tags
 
-| Tag Name                              | Description |
+| Tag&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| Description |
 |---------------------------------------|-------------|
-| `badge-info`                          |             |
-| `badges`                              |             |
+| `badge-info`                          | Metadata related to the chat badges in the `badges` tag.<br/>Currently this is used only for `subscriber`, to indicate the exact number of months the user has been a subscriber. This number is finer grained than the version number in badges. For example, a user who has been a subscriber for 45 months would have a `badge-info` value of 45 but might have a `badges` `version` number for only 3 years. |
+| `badges`                              | Comma-separated list of chat badges and the version of each badge (each in the format `<badge>/<version>`, such as `admin/1`). There are many valid `badge` values; e.g., `admin`, `bits`, `broadcaster`, `global_mod`, `moderator`, `subscriber`, `staff`, `turbo`. Many badges have only 1 version, but some badges have different versions (images), depending on how long you hold the badge status; e.g., `subscriber`. |
 | `ban-duration`                        |             |
 | `bits`                                |             |
 | `client-nonce`                        |             |
-| `color`                               |             |
+| `color`                               | Hexadecimal RGB color code; the empty string if it is never set. |
 | `custom-reward-id`                    |             |
 | `display-name`                        |             |
-| `emote-only`                          |             |
+| `emote-only`                          | Emote-only mode.  If enabled, only emotes are allowed in chat. Valid values: `0` (disabled) or `1` (enabled). |
 | `emote-sets`                          |             |
 | `emotes`                              |             |
 | `flags`                               |             |
-| `followers-only`                      |             |
+| `followers-only`                      | Followers-only mode.  If enabled, controls which followers can chat. Valid values: `-1` (disabled), `0` (all followers can chat), or a non-negative integer (only users following for at least the specified number of minutes can chat). |
 | `id`                                  |             |
 | `login`                               |             |
-| `mod`                                 |             |
+| `mod`                                 | `1` if the user has a moderator badge; otherwise, `0`. |
 | `msg-id`                              |             |
 | `msg-param-anon-gift`                 |             |
-| `msg-param-cumulative-months`         |             |
-| `msg-param-displayName`               |             |
+| `msg-param-cumulative-months`         | Sent only on `sub`, `resub`.  The total number of months the user has subscribed.  This is the same as `msg-param-months` but sent for different types of user notices. |
+| `msg-param-displayName`               | Sent only on `raid`.  The display name of the source user raiding this channel. |
 | `msg-param-fun-string`                |             |
 | `msg-param-gift-month-being-redeemed` |             |
 | `msg-param-gift-months`               |             |
@@ -117,7 +117,7 @@ This message can be used for a variety of events.  Each event has a set of appli
 | `msg-param-gifter-name`               |             |
 | `msg-param-login`                     |             |
 | `msg-param-mass-gift-count`           |             |
-| `msg-param-months`                    |             |
+| `msg-param-months`                    | Sent only on `subgift`, `anonsubgift`.  The total number of months the user has subscribed. This is the same as `msg-param-cumulative-months` but sent for different types of user notices. |
 | `msg-param-multimonth-duration`       |             |
 | `msg-param-multimonth-tenure`         |             |
 | `msg-param-origin-id`                 |             |
@@ -129,7 +129,7 @@ This message can be used for a variety of events.  Each event has a set of appli
 | `msg-param-recipient-display-name`    |             |
 | `msg-param-recipient-id`              |             |
 | `msg-param-recipient-user-name`       |             |
-| `msg-param-ritual-name`               |             |
+| `msg-param-ritual-name`               | Sent only on `ritual`.  The name of the ritual this notice is for.  Valid value: `new_chatter`. |
 | `msg-param-sender-count`              |             |
 | `msg-param-sender-login`              |             |
 | `msg-param-sender-name`               |             |
@@ -138,9 +138,9 @@ This message can be used for a variety of events.  Each event has a set of appli
 | `msg-param-sub-plan`                  |             |
 | `msg-param-sub-plan-name`             |             |
 | `msg-param-threshold`                 |             |
-| `msg-param-viewerCount`               |             |
+| `msg-param-viewerCount`               | Sent only on `raid`.  The number of viewers watching the source channel raiding this channel. |
 | `msg-param-was-gifted`                |             |
-| `r9k`                                 |             |
+| `r9k`                                 | R9K mode.  If enabled, messages with more than 9 characters must be unique. Valid values: `0` (disabled) or `1` (enabled). |
 | `reply-parent-display-name`           |             |
 | `reply-parent-msg-body`               |             |
 | `reply-parent-msg-id`                 |             |
@@ -148,13 +148,13 @@ This message can be used for a variety of events.  Each event has a set of appli
 | `reply-parent-user-login`             |             |
 | `rituals`                             |             |
 | `room-id`                             |             |
-| `slow`                                |             |
-| `subs-only`                           |             |
+| `slow`                                | The number of seconds a chatter without moderator privileges must wait between sending messages. |
+| `subs-only`                           | Subscribers-only mode.  If enabled, only subscribers and moderators can chat. Valid values: `0` (disabled) or `1` (enabled). |
 | `subscriber`                          |             |
-| `system-msg`                          |             |
+| `system-msg`                          | The message printed in chat along with this notice. |
 | `target-msg-id`                       |             |
 | `target-user-id`                      |             |
-| `tmi-sent-ts`                         |             |
-| `turbo`                               |             |
+| `tmi-sent-ts`                         | Timestamp when the server received the message. |
+| `turbo`                               | Deprecated, use `badges`.  1 if the user has a Turbo badge; otherwise, 0. |
 | `user-id`                             |             |
-| `user-type`                           |             |
+| `user-type`                           | Deprecated, use `badges`.  The user’s type.  Valid values: `mod`, `global_mod`, `admin`, `staff`.  If the broadcaster is not any of these user types, this field is left empty. |
