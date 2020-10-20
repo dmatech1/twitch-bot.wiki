@@ -74,8 +74,8 @@ This message can be used for a variety of events.  Each event has a set of appli
 | `primepaidupgrade`           | `display-name` converted from a Prime sub to a Tier 1 sub! |
 | `raid`                       | `msg-param-viewerCount` raiders from `msg-param-displayName` have joined! |
 | `resub`                      | `display-name` subscribed with `msg-param-sub-plan`. They've subscribed for `msg-param-cumulative-months` months!<br/><br/>`display-name` subscribed with `msg-param-sub-plan`. They've subscribed for `msg-param-cumulative-months` months, currently on a `msg-param-streak-months` month streak! |
-| `rewardgift`                 |             |
-| `ritual`                     |             |
+| `rewardgift`                 | `display-name`'s Gift shared rewards to `msg-param-selected-count` others in Chat!<br/><br/>`display-name`'s Cheer shared rewards to `msg-param-selected-count` others in Chat! |
+| `ritual`                     | @`display-name` is new here. Say hello! |
 | `skip-subs-mode-message`     |             |
 | `standardpayforward`         |             |
 | `sub`                        |             |
@@ -107,8 +107,8 @@ This message can be used for a variety of events.  Each event has a set of appli
 | `mod`                                 | `1` if the user has a moderator badge; otherwise, `0`. |
 | `msg-id`                              |             |
 | `msg-param-anon-gift`                 |             |
-| `msg-param-cumulative-months`         | Sent only on `sub`, `resub`.  The total number of months the user has subscribed.  This is the same as `msg-param-months` but sent for different types of user notices. |
-| `msg-param-displayName`               | Sent only on `raid`.  The display name of the source user raiding this channel. |
+| `msg-param-cumulative-months`         | `sub`, `resub`: The total number of months the user has subscribed.  This is the same as `msg-param-months` but sent for different types of user notices. |
+| `msg-param-displayName`               | `raid`: The display name of the source user raiding this channel. |
 | `msg-param-fun-string`                |             |
 | `msg-param-gift-month-being-redeemed` |             |
 | `msg-param-gift-months`               |             |
@@ -117,7 +117,7 @@ This message can be used for a variety of events.  Each event has a set of appli
 | `msg-param-gifter-name`               |             |
 | `msg-param-login`                     |             |
 | `msg-param-mass-gift-count`           |             |
-| `msg-param-months`                    | Sent only on `subgift`, `anonsubgift`.  The total number of months the user has subscribed. This is the same as `msg-param-cumulative-months` but sent for different types of user notices. |
+| `msg-param-months`                    | `subgift`, `anonsubgift`: The total number of months the user has subscribed. This is the same as `msg-param-cumulative-months` but sent for different types of user notices. |
 | `msg-param-multimonth-duration`       |             |
 | `msg-param-multimonth-tenure`         |             |
 | `msg-param-origin-id`                 |             |
@@ -129,7 +129,7 @@ This message can be used for a variety of events.  Each event has a set of appli
 | `msg-param-recipient-display-name`    |             |
 | `msg-param-recipient-id`              |             |
 | `msg-param-recipient-user-name`       |             |
-| `msg-param-ritual-name`               | Sent only on `ritual`.  The name of the ritual this notice is for.  Valid value: `new_chatter`. |
+| `msg-param-ritual-name`               | `ritual`: The name of the ritual this notice is for.  Valid value: `new_chatter`. |
 | `msg-param-sender-count`              |             |
 | `msg-param-sender-login`              |             |
 | `msg-param-sender-name`               |             |
@@ -138,7 +138,7 @@ This message can be used for a variety of events.  Each event has a set of appli
 | `msg-param-sub-plan`                  |             |
 | `msg-param-sub-plan-name`             |             |
 | `msg-param-threshold`                 |             |
-| `msg-param-viewerCount`               | Sent only on `raid`.  The number of viewers watching the source channel raiding this channel. |
+| `msg-param-viewerCount`               | `raid`: The number of viewers watching the source channel raiding this channel. |
 | `msg-param-was-gifted`                |             |
 | `r9k`                                 | R9K mode.  If enabled, messages with more than 9 characters must be unique. Valid values: `0` (disabled) or `1` (enabled). |
 | `reply-parent-display-name`           |             |
@@ -155,6 +155,6 @@ This message can be used for a variety of events.  Each event has a set of appli
 | `target-msg-id`                       |             |
 | `target-user-id`                      |             |
 | `tmi-sent-ts`                         | Timestamp when the server received the message. |
-| `turbo`                               | Deprecated, use `badges`.  1 if the user has a Turbo badge; otherwise, 0. |
+| `turbo`                               | Deprecated, use `badges`.  `1` if the user has a Turbo badge; otherwise, `0`. |
 | `user-id`                             |             |
 | `user-type`                           | Deprecated, use `badges`.  The user’s type.  Valid values: `mod`, `global_mod`, `admin`, `staff`.  If the broadcaster is not any of these user types, this field is left empty. |
